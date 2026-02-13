@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro de Filmes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page cadastro">
+  <header class="site-header">
+    <div class="brand">CineHub</div>
+    <nav class="nav">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="cadastro.html">Cadastro</a>
+      <a class="nav-link" href="filmes.html">Filmes</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="title-block">
+      <h1>Cadastro de filmes</h1>
+      <p>Preencha os dados abaixo para cadastrar um novo filme.</p>
+    </section>
+
+    <section class="card">
+      <form id="movie-form" class="form">
+        <div class="form-row">
+          <div class="field">
+            <label for="nome">Nome do filme</label>
+            <input id="nome" name="nome" type="text" placeholder="Ex: Interestelar" required />
+          </div>
+          <div class="field">
+            <label for="ano">Ano</label>
+            <input id="ano" name="ano" type="number" placeholder="2014" min="1900" max="2100" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="categoria">Categoria</label>
+            <input id="categoria" name="categoria" type="text" placeholder="Ex: Ficcao cientifica" required />
+          </div>
+          <div class="field">
+            <label for="preco">Preco (venda/aluguel)</label>
+            <input id="preco" name="preco" type="number" step="0.01" min="0" placeholder="29.90" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="descricao">Descricao</label>
+          <textarea id="descricao" name="descricao" rows="4" placeholder="Breve descricao do filme" required></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" type="submit">Cadastrar</button>
+          <button class="btn ghost" type="reset">Limpar</button>
+        </div>
+      </form>
+      <div id="form-alert" class="alert" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>API esperada em http://localhost:3000</p>
+  </footer>
+
+  <script>
+    const apiBase = 'http://localhost:3000';
+    const form = document.getElementById('movie-form');
+    const alertBox = document.getElementById('form-alert');
+
+    const showMessage = (message, type = 'success') => {
+      alertBox.textContent = message;
+      alertBox.className = `alert ${type}`;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const payload = {
+        nome: form.nome.value.trim(),
+        ano: Number(form.ano.value),
+        categoria: form.categoria.value.trim(),
+        descricao: form.descricao.value.trim(),
+        preco: Number(form.preco.value)
+      };
+
+      try {
+        const response = await fetch(`${apiBase}/movies`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || 'Erro ao cadastrar');
+        }
+
+        showMessage('Filme cadastrado com sucesso.', 'success');
+        form.reset();
+      } catch (error) {
+        showMessage(error.message, 'error');
+      }
+    });
+  </script>
+</body>
+</html>

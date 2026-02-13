@@ -1,0 +1,28 @@
+[
+  {
+    "id": "76c8bd04-be40-4b03-8b40-c389b5cf6ca4",
+    "createdAt": "2026-02-06T11:16:36.454Z",
+    "nome": "Alice no País das Maravilhas",
+    "ano": 1951,
+    "categoria": "ficção científica",
+    "sinopse": "a sinopse acompanha Alice, uma menina entediada, que segue u coelho Branco apressado e cai em um mundo surreal, onde a lógica não existe.",
+    "preco": 20
+  },
+  {
+    "id": "fc600331-b08e-4d43-aa60-21ca0b9f3b42",
+    "createdAt": "2026-02-13T01:39:49.052Z",
+    "nome": "Alice In Bordland",
+    "ano": 2017,
+    "categoria": "ficção científica",
+    "sinopse": "Não sei",
+    "preco": 15.2
+  },
+  {
+    "id": 1,
+    "nome": "Interestelar",
+    "ano": 2014,
+    "categoria": "ficção científica",
+    "descricao": "Um filme muito bom que eu nunca assisti",
+    "preco": 29.9
+  }
+]
